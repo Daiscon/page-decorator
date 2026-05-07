@@ -1,0 +1,10 @@
+{
+  "id": "page-decorator",
+  "name": "Page Decorator",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Add page covers, emoji icons, colors, folder overview, and note counts to Obsidian.",
+  "author": "Daiscon",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,1641 @@
+/* Notion Page Decorator v0.1.3 */
+
+.npd-page-cover {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0;
+  margin: 0 0 0 0;
+  background: var(--background-secondary);
+}
+
+.npd-page-cover img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+
+.npd-page-icon {
+  position: relative;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin: 14px 0 8px 0;
+  font-size: 78px;
+  line-height: 1;
+  user-select: none;
+  border-radius: 16px;
+}
+
+.npd-page-icon-with-cover {
+  margin-top: -52px;
+}
+
+.npd-explorer-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35em;
+  min-width: 1.35em;
+  margin-right: 5px;
+  font-size: 1em;
+  line-height: 1;
+  user-select: none;
+}
+
+.npd-file-color,
+.npd-folder-color {
+  position: relative;
+  border-left: none !important;
+  box-shadow: none !important;
+  border-radius: 4px;
+}
+
+.npd-file-color::before,
+.npd-folder-color::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: var(--npd-stripe-left, 4px);
+  width: 3px;
+  border-radius: 999px;
+  background: var(--npd-color);
+  pointer-events: none;
+}
+
+.npd-file-color .nav-file-title-content {
+  color: var(--npd-color) !important;
+}
+
+.npd-folder-color .nav-folder-title-content {
+  color: var(--npd-color) !important;
+}
+
+.npd-modal h2 {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+.npd-text-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: var(--font-ui-medium);
+  background: var(--background-primary);
+  color: var(--text-normal);
+}
+
+.npd-hint {
+  margin: 8px 0 14px 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.6;
+}
+
+.npd-button-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.npd-color-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.npd-color-input {
+  width: 64px;
+  height: 42px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.npd-color-preview {
+  width: 100%;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--npd-selected-color);
+}
+
+.npd-section-title {
+  margin: 12px 0 8px 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.npd-quick-color-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.npd-color-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+}
+
+.npd-color-chip::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--npd-chip-color);
+}
+
+.npd-hidden-file-input {
+  display: none;
+}
+
+.npd-selected-file-name {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .npd-quick-color-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .npd-button-row {
+    flex-wrap: wrap;
+  }
+
+  .npd-button-row button {
+    flex: 1 0 auto;
+  }
+}
+
+/* Notion-like cover controls and icon picker v0.4.0 */
+.npd-page-cover {
+  position: relative;
+}
+
+.npd-cover-toolbar,
+.npd-cover-reposition-actions {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 10;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.52);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+}
+
+.npd-cover-action {
+  border: none;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: rgba(30, 30, 30, 0.88);
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.npd-cover-action:hover {
+  background: rgba(255, 255, 255, 0.54);
+}
+
+.theme-dark .npd-cover-toolbar,
+.theme-dark .npd-cover-reposition-actions {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(30, 30, 30, 0.48);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+
+.theme-dark .npd-cover-action {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.theme-dark .npd-cover-action:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.npd-cover-repositioning {
+  cursor: grab;
+}
+
+.npd-cover-repositioning.is-dragging {
+  cursor: grabbing;
+}
+
+.npd-cover-drag-guide {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 9;
+  transform: translate(-50%, -50%);
+  padding: 7px 18px;
+  border-radius: 5px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.58);
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.npd-page-icon-clickable {
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.npd-page-icon-clickable:hover {
+  transform: translateY(-1px);
+  background: rgba(127, 127, 127, 0.08);
+}
+
+.npd-icon-popover {
+  position: fixed;
+  z-index: 10000;
+  width: 410px;
+  max-width: calc(100vw - 24px);
+  max-height: min(520px, calc(100vh - 24px));
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+
+.npd-icon-tabs {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 4px 8px 4px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.npd-icon-tab,
+.npd-icon-remove {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  padding: 3px 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.npd-icon-tab.is-active {
+  color: var(--text-normal);
+  border-bottom: 2px solid var(--text-normal);
+}
+
+.npd-icon-remove {
+  margin-left: auto;
+}
+
+.npd-icon-search-row {
+  display: flex;
+  gap: 6px;
+  padding: 10px 0 8px 0;
+}
+
+.npd-icon-search {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 7px 9px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+}
+
+.npd-icon-random {
+  width: 34px;
+  border-radius: 6px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  color: var(--text-muted);
+}
+
+.npd-icon-grid-container {
+  overflow-y: auto;
+  padding-right: 3px;
+}
+
+.npd-icon-category-title {
+  margin: 10px 0 6px 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.npd-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2px;
+}
+
+.npd-icon-choice {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.npd-icon-choice:hover {
+  background: var(--background-modifier-hover);
+}
+
+.npd-icon-manual-row {
+  margin-bottom: 8px;
+}
+
+.npd-icon-manual-button {
+  width: 100%;
+  min-height: 34px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  text-align: left;
+  padding: 6px 10px;
+}
+
+@media (max-width: 600px) {
+  .npd-icon-popover {
+    width: calc(100vw - 24px);
+  }
+
+  .npd-icon-grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  .npd-cover-toolbar,
+  .npd-cover-reposition-actions {
+    top: 8px;
+    right: 8px;
+  }
+
+  .npd-cover-action {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+}
+
+
+/* v0.4.7: slightly larger side icon via pseudo-element. It does not change title text or title position. */
+.npd-title-with-side-icon {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+.npd-title-with-side-icon::before {
+  content: attr(data-npd-icon);
+  position: absolute;
+  left: -1.95em;
+  top: 50%;
+  z-index: 3;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6em;
+  height: 1.6em;
+  font-size: 1.65em;
+  line-height: 1;
+  user-select: none;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.npd-title-with-side-icon:hover::before {
+  background: rgba(127, 127, 127, 0.10);
+}
+
+.npd-cover-reposition-actions {
+  top: 10px;
+  right: 10px;
+}
+
+
+/* v0.4.12: width-based icon layout. Phones can use a title-above icon without changing tablet or PC layout. */
+.npd-mobile-page-icon {
+  position: relative;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 18px 0 8px 0;
+  font-size: 56px;
+  line-height: 1;
+  user-select: none;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.npd-mobile-page-icon:hover {
+  background: rgba(127, 127, 127, 0.10);
+}
+
+.npd-mobile-page-icon-with-cover {
+  margin-top: 22px;
+}
+
+@media (max-width: 560px) {
+  .npd-mobile-page-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 52px;
+    margin-bottom: 8px;
+  }
+}
+
+
+/* v0.4.13: unified cover height, hidden note properties, and refined narrow-screen icon layout. */
+.npd-page-cover {
+  height: var(--npd-cover-height, 280px) !important;
+}
+
+
+/* v0.4.23: cover is placed in the same scroll flow as the note content. */
+.npd-page-cover {
+  width: var(--npd-cover-flow-width, 100%) !important;
+  margin-left: var(--npd-cover-flow-offset, 0px) !important;
+  flex-shrink: 0;
+}
+
+.npd-hide-properties .metadata-container,
+.npd-hide-properties .metadata-content,
+.npd-hide-properties .metadata-properties-heading,
+.npd-hide-properties .metadata-property-container {
+  display: none !important;
+}
+
+.npd-mobile-page-icon {
+  width: 68px;
+  height: 68px;
+  margin: 10px 0 8px 0;
+  font-size: 60px;
+}
+
+.npd-mobile-page-icon-with-cover {
+  margin-top: 14px;
+}
+
+.npd-mobile-platform-icon.npd-mobile-page-icon-with-cover {
+  margin-top: -125px;
+}
+
+@media (max-width: 760px) {
+  .npd-mobile-page-icon {
+    width: 66px;
+    height: 66px;
+    font-size: 58px;
+    margin-bottom: 8px;
+  }
+}
+
+
+/* v0.4.14: unified top icon layout across PC, tablet and phone. */
+.npd-title-with-side-icon::before {
+  content: none !important;
+}
+
+.npd-mobile-page-icon {
+  position: relative !important;
+  z-index: 4;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 68px !important;
+  height: 68px !important;
+  margin: 20px 0 8px 0 !important;
+  padding: 0 !important;
+  font-size: 58px !important;
+  line-height: 1 !important;
+  user-select: none;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.npd-mobile-page-icon-with-cover,
+.npd-mobile-platform-icon.npd-mobile-page-icon-with-cover {
+  margin-top: 20px !important;
+}
+
+.npd-mobile-page-icon + .inline-title {
+  margin-top: 0 !important;
+}
+
+@media (max-width: 760px) {
+  .npd-mobile-page-icon,
+  .npd-mobile-page-icon-with-cover,
+  .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover {
+    width: 66px !important;
+    height: 66px !important;
+    margin-top: 18px !important;
+    margin-bottom: 8px !important;
+    font-size: 56px !important;
+  }
+}
+
+
+/* v0.4.16: reduce icon-to-cover spacing by about 5px. */
+.npd-mobile-page-icon,
+.npd-mobile-page-icon-with-cover,
+.npd-mobile-platform-icon.npd-mobile-page-icon-with-cover {
+  width: 62px !important;
+  height: 62px !important;
+  margin-top: 7px !important;
+  margin-bottom: 14px !important;
+  font-size: 52px !important;
+}
+
+@media (max-width: 760px) {
+  .npd-mobile-page-icon,
+  .npd-mobile-page-icon-with-cover,
+  .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover {
+    width: 62px !important;
+    height: 62px !important;
+    margin-top: 12px !important;
+    margin-bottom: 14px !important;
+    font-size: 52px !important;
+  }
+}
+
+
+/* v0.4.17: keep icon close to the cover on all widths. */
+.npd-mobile-page-icon,
+.npd-mobile-page-icon-with-cover,
+.npd-mobile-platform-icon.npd-mobile-page-icon-with-cover {
+  width: 62px !important;
+  height: 62px !important;
+  margin-top: 0 !important;
+  margin-bottom: 14px !important;
+  font-size: 52px !important;
+}
+
+.npd-mobile-page-icon-with-cover,
+.npd-mobile-platform-icon.npd-mobile-page-icon-with-cover {
+  margin-top: -18px !important;
+}
+
+@media (max-width: 760px) {
+  .npd-mobile-page-icon,
+  .npd-mobile-page-icon-with-cover,
+  .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover {
+    width: 62px !important;
+    height: 62px !important;
+    margin-bottom: 14px !important;
+    font-size: 52px !important;
+  }
+
+  .npd-mobile-page-icon-with-cover,
+  .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover {
+    margin-top: -18px !important;
+  }
+}
+
+/* v0.4.18: preview and adjust a newly selected cover before saving. */
+.npd-cover-preview-wrap {
+  margin-top: 12px;
+}
+
+.npd-cover-preview-title {
+  margin: 6px 0 8px 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.npd-cover-preview-frame {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: 280px;
+  overflow: hidden;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  background: var(--background-secondary);
+  cursor: grab;
+}
+
+.npd-cover-preview-frame.is-dragging {
+  cursor: grabbing;
+}
+
+.npd-cover-preview-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.npd-cover-preview-guide {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  padding: 6px 14px;
+  border-radius: 5px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.50);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+
+
+/* v0.4.21: keep cover modal compact and scale the real cover ratio into the preview frame. */
+.npd-cover-modal {
+  width: min(600px, calc(100vw - 32px)) !important;
+  max-width: calc(100vw - 32px) !important;
+}
+
+.npd-cover-modal .modal-content,
+.npd-cover-modal-content {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.npd-cover-modal .npd-button-row {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  padding-top: 10px;
+  background: var(--background-primary);
+}
+
+.npd-cover-preview-frame {
+  width: min(var(--npd-cover-preview-width, 100%), 100%) !important;
+  height: var(--npd-cover-preview-height, 160px) !important;
+  margin: 0 auto;
+}
+
+.npd-cover-preview-guide {
+  top: auto;
+  right: 12px;
+  bottom: 12px;
+  left: auto;
+  transform: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.42);
+}
+
+.npd-tab-header-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.2em;
+  min-width: 1.2em;
+  margin-right: 4px;
+  font-size: 0.95em;
+  line-height: 1;
+  user-select: none;
+}
+
+/* v0.4.22: color picker panel, Microsoft standard colors, fixed recent color slots and hex input. */
+.npd-color-modal-content {
+  min-width: min(520px, calc(100vw - 64px));
+}
+
+.npd-color-picker-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18px;
+  gap: 12px;
+  align-items: stretch;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+.npd-color-palette {
+  position: relative;
+  height: 170px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background:
+    linear-gradient(to top, #000, rgba(0, 0, 0, 0)),
+    linear-gradient(to right, #fff, hsl(var(--npd-hue), 100%, 50%));
+  cursor: crosshair;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.npd-color-palette:focus-visible,
+.npd-color-hue-rail:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+
+.npd-color-palette-handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.npd-color-hue-rail {
+  position: relative;
+  width: 18px;
+  height: 170px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 5px;
+  background: linear-gradient(
+    to bottom,
+    #ff0000 0%,
+    #ffff00 16.66%,
+    #00ff00 33.33%,
+    #00ffff 50%,
+    #0000ff 66.66%,
+    #ff00ff 83.33%,
+    #ff0000 100%
+  );
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.npd-color-hue-handle {
+  position: absolute;
+  left: 50%;
+  width: 24px;
+  height: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.45);
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.npd-color-value-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.npd-color-current-preview {
+  width: 42px;
+  height: 34px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--npd-selected-color);
+}
+
+.npd-standard-color-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 22px);
+  gap: 6px;
+  min-height: 24px;
+  margin-bottom: 8px;
+}
+
+.npd-color-swatch {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0 !important;
+  border: 1px solid rgba(0, 0, 0, 0.18) !important;
+  border-radius: 4px;
+  background-color: var(--npd-chip-color) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+.theme-dark .npd-color-swatch {
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.npd-color-swatch-empty {
+  --npd-chip-color: transparent;
+  background-color: transparent !important;
+  border-color: var(--background-modifier-border) !important;
+  cursor: default;
+}
+
+.npd-color-swatch.is-selected {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+
+.npd-color-empty-tip {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 24px;
+}
+
+@media (max-width: 600px) {
+  .npd-color-modal-content {
+    min-width: 0;
+  }
+
+  .npd-color-palette,
+  .npd-color-hue-rail {
+    height: 150px;
+  }
+}
+
+
+/* v0.4.24: keep the top page icon separated from the cover. */
+.npd-mobile-page-icon-with-cover,
+.npd-mobile-platform-icon.npd-mobile-page-icon-with-cover {
+  margin-top: 16px !important;
+}
+
+@media (max-width: 760px) {
+  .npd-mobile-page-icon-with-cover,
+  .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover {
+    margin-top: 14px !important;
+  }
+}
+
+
+/* v0.4.25: hide plugin asset folder from Obsidian file explorer. */
+.npd-hidden-assets-folder {
+  display: none !important;
+}
+
+
+/* v0.4.26: asset folder visibility is controlled by the settings toggle. */
+
+/* v0.4.27: choose existing vault images and folder page view. */
+.npd-cover-source-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.npd-vault-image-modal {
+  width: min(620px, calc(100vw - 32px)) !important;
+  max-width: calc(100vw - 32px) !important;
+}
+
+.npd-vault-image-list {
+  max-height: min(520px, calc(100vh - 220px));
+  overflow-y: auto;
+  margin-top: 12px;
+  padding-right: 4px;
+}
+
+.npd-vault-image-item {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 68px;
+  margin: 0 0 8px 0;
+  padding: 7px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  text-align: left;
+  cursor: pointer;
+}
+
+.npd-vault-image-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.npd-vault-image-thumb {
+  width: 72px;
+  height: 52px;
+  border-radius: 7px;
+  object-fit: cover;
+  background: var(--background-secondary);
+}
+
+.npd-vault-image-text {
+  min-width: 0;
+}
+
+.npd-vault-image-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-ui-medium);
+  color: var(--text-normal);
+}
+
+.npd-vault-image-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 4px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+.npd-vault-image-empty {
+  padding: 16px 8px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.npd-folder-page-view {
+  padding: 36px max(28px, calc((100% - 860px) / 2));
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.npd-folder-page-header {
+  margin-bottom: 18px;
+}
+
+.npd-folder-page-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.npd-folder-page-title-row h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.25;
+}
+
+.npd-folder-page-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.npd-folder-page-path {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.npd-folder-page-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.npd-folder-page-toolbar {
+  margin-top: 14px;
+}
+
+.npd-folder-table-wrap {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--background-primary);
+}
+
+.npd-folder-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.npd-folder-table th,
+.npd-folder-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  font-size: var(--font-ui-small);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.npd-folder-table th {
+  color: var(--text-muted);
+  font-weight: 500;
+  background: var(--background-secondary);
+}
+
+.npd-folder-table tr:last-child td {
+  border-bottom: none;
+}
+
+.npd-folder-row {
+  cursor: pointer;
+}
+
+.npd-folder-row:hover {
+  background: var(--background-modifier-hover);
+}
+
+.npd-folder-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.npd-folder-row-icon {
+  width: 1.35em;
+  min-width: 1.35em;
+  line-height: 1;
+}
+
+.npd-folder-row-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.npd-folder-empty-row td,
+.npd-folder-page-empty {
+  color: var(--text-muted);
+}
+
+@media (max-width: 700px) {
+  .npd-folder-page-view {
+    padding: 24px 18px;
+  }
+
+  .npd-folder-table th:nth-child(3),
+  .npd-folder-table td:nth-child(3) {
+    display: none;
+  }
+}
+
+/* v0.4.29: folder overview tab uses only the manually set folder icon. */
+.npd-folder-tab-header .workspace-tab-header-inner-icon {
+  display: none !important;
+}
+
+/* v0.4.30: keep file tabs opened from folder overview in the normal active-tab style. */
+.workspace-tab-header:has(.npd-tab-header-icon).is-active,
+.workspace-tab-header:has(.npd-tab-header-icon).mod-active,
+.workspace-tab-header:has(.npd-tab-header-icon).is-highlighted,
+.workspace-tab-header:has(.npd-tab-header-icon).mod-highlighted,
+.workspace-tab-header:has(.npd-tab-header-icon).mod-highlight {
+  background-color: var(--background-primary) !important;
+}
+
+.workspace-tab-header:has(.npd-tab-header-icon).is-active .workspace-tab-header-inner,
+.workspace-tab-header:has(.npd-tab-header-icon).mod-active .workspace-tab-header-inner,
+.workspace-tab-header:has(.npd-tab-header-icon).is-highlighted .workspace-tab-header-inner,
+.workspace-tab-header:has(.npd-tab-header-icon).mod-highlighted .workspace-tab-header-inner,
+.workspace-tab-header:has(.npd-tab-header-icon).mod-highlight .workspace-tab-header-inner {
+  background-color: transparent !important;
+}
+
+
+/* v0.1.0 mobile adjustments */
+body.is-mobile .npd-page-cover,
+html.is-mobile .npd-page-cover,
+.is-mobile .npd-page-cover {
+  margin-top: -24px !important;
+}
+
+body.is-mobile .npd-mobile-page-icon,
+html.is-mobile .npd-mobile-page-icon,
+.is-mobile .npd-mobile-page-icon,
+body.is-mobile .npd-mobile-page-icon-with-cover,
+html.is-mobile .npd-mobile-page-icon-with-cover,
+.is-mobile .npd-mobile-page-icon-with-cover,
+body.is-mobile .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover,
+html.is-mobile .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover,
+.is-mobile .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover {
+  width: 56px !important;
+  height: 56px !important;
+  font-size: 48px !important;
+  margin-top: 16px !important;
+  margin-bottom: 8px !important;
+}
+
+body.is-mobile .nav-file-title.is-active,
+body.is-mobile .nav-file-title.is-selected,
+body.is-mobile .nav-file-title.mod-active,
+body.is-mobile .nav-folder-title.is-active,
+body.is-mobile .nav-folder-title.is-selected,
+body.is-mobile .nav-folder-title.mod-active,
+html.is-mobile .nav-file-title.is-active,
+html.is-mobile .nav-file-title.is-selected,
+html.is-mobile .nav-file-title.mod-active,
+html.is-mobile .nav-folder-title.is-active,
+html.is-mobile .nav-folder-title.is-selected,
+html.is-mobile .nav-folder-title.mod-active,
+.is-mobile .nav-file-title.is-active,
+.is-mobile .nav-file-title.is-selected,
+.is-mobile .nav-file-title.mod-active,
+.is-mobile .nav-folder-title.is-active,
+.is-mobile .nav-folder-title.is-selected,
+.is-mobile .nav-folder-title.mod-active {
+  background-color: var(--background-modifier-hover) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+body.is-mobile .npd-file-color,
+body.is-mobile .npd-folder-color,
+html.is-mobile .npd-file-color,
+html.is-mobile .npd-folder-color,
+.is-mobile .npd-file-color,
+.is-mobile .npd-folder-color {
+  border-radius: 10px !important;
+}
+
+@media (max-width: 700px) {
+  .npd-folder-page-title-row h1 {
+    font-size: 26px;
+  }
+
+  .npd-folder-table th,
+  .npd-folder-table td {
+    padding: 9px 10px;
+  }
+}
+
+/* v0.1.1: cover style and explorer note count. */
+.npd-page-cover.npd-cover-style-gradient::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42%;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--background-primary));
+}
+
+.theme-dark .npd-page-cover.npd-cover-style-gradient::after {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), var(--background-primary));
+}
+
+.npd-explorer-note-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4em;
+  height: 1.4em;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 999px;
+  color: var(--text-muted);
+  background: var(--background-modifier-hover);
+  font-size: 0.78em;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.npd-folder-table th:nth-child(2),
+.npd-folder-table td:nth-child(2) {
+  width: 180px;
+}
+
+@media (max-width: 700px) {
+  .npd-folder-table th:nth-child(2),
+  .npd-folder-table td:nth-child(2) {
+    width: 120px;
+  }
+}
+
+
+/* v0.1.2: Notion-like mobile cover and image icon support. */
+.npd-mobile-page-icon.npd-icon-is-image,
+.npd-explorer-icon.npd-icon-is-image,
+.npd-tab-header-icon.npd-icon-is-image,
+.npd-folder-row-icon.npd-icon-is-image {
+  overflow: hidden;
+  background: var(--background-secondary);
+}
+
+.npd-mobile-page-icon.npd-icon-is-image img,
+.npd-explorer-icon.npd-icon-is-image img,
+.npd-tab-header-icon.npd-icon-is-image img,
+.npd-folder-row-icon.npd-icon-is-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.npd-explorer-icon.npd-icon-is-image,
+.npd-folder-row-icon.npd-icon-is-image {
+  border-radius: 4px;
+}
+
+.npd-tab-header-icon.npd-icon-is-image {
+  width: 1.1em;
+  height: 1.1em;
+  border-radius: 3px;
+}
+
+.npd-icon-upload-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+body.is-mobile .workspace-leaf-content .view-content,
+html.is-mobile .workspace-leaf-content .view-content,
+.is-mobile .workspace-leaf-content .view-content {
+  padding-top: 0 !important;
+}
+
+body.is-mobile .npd-page-cover,
+html.is-mobile .npd-page-cover,
+.is-mobile .npd-page-cover {
+  width: 100vw !important;
+  margin-left: calc((100% - 100vw) / 2) !important;
+  margin-top: 0 !important;
+  border-radius: 0 !important;
+}
+
+body.is-mobile .npd-mobile-page-icon,
+html.is-mobile .npd-mobile-page-icon,
+.is-mobile .npd-mobile-page-icon,
+body.is-mobile .npd-mobile-page-icon-with-cover,
+html.is-mobile .npd-mobile-page-icon-with-cover,
+.is-mobile .npd-mobile-page-icon-with-cover,
+body.is-mobile .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover,
+html.is-mobile .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover,
+.is-mobile .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover {
+  width: 76px !important;
+  height: 76px !important;
+  font-size: 66px !important;
+  line-height: 1 !important;
+  margin-bottom: 12px !important;
+  border-radius: 14px !important;
+}
+
+body.is-mobile .npd-mobile-page-icon-with-cover,
+html.is-mobile .npd-mobile-page-icon-with-cover,
+.is-mobile .npd-mobile-page-icon-with-cover,
+body.is-mobile .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover,
+html.is-mobile .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover,
+.is-mobile .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover {
+  margin-top: -38px !important;
+}
+
+body.is-mobile .npd-mobile-page-icon.npd-icon-is-image,
+html.is-mobile .npd-mobile-page-icon.npd-icon-is-image,
+.is-mobile .npd-mobile-page-icon.npd-icon-is-image {
+  background: var(--background-primary) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+body.is-mobile .npd-mobile-page-icon.npd-icon-is-image img,
+html.is-mobile .npd-mobile-page-icon.npd-icon-is-image img,
+.is-mobile .npd-mobile-page-icon.npd-icon-is-image img {
+  border-radius: 14px;
+}
+
+
+/* v0.1.3: use Obsidian built-in icons as default list icons. */
+.npd-explorer-icon.npd-icon-is-obsidian,
+.npd-folder-row-icon.npd-icon-is-obsidian {
+  color: var(--text-muted);
+}
+
+.npd-explorer-icon.npd-icon-is-obsidian svg,
+.npd-folder-row-icon.npd-icon-is-obsidian svg {
+  width: 1em;
+  height: 1em;
+  stroke-width: 2;
+}
+
+
+/* v0.1.4: Notion-like title spacing and cover-overlapping page icon. */
+.npd-page-cover + .inline-title {
+  margin-top: 34px !important;
+}
+
+.npd-page-cover + .npd-mobile-page-icon,
+.npd-page-cover + .npd-mobile-page-icon-with-cover,
+.npd-page-cover + .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover {
+  width: 92px !important;
+  height: 92px !important;
+  margin-top: -46px !important;
+  margin-bottom: 10px !important;
+  padding: 0 !important;
+  font-size: 80px !important;
+  line-height: 1 !important;
+  border-radius: 18px !important;
+  background: transparent !important;
+  z-index: 6 !important;
+}
+
+.npd-page-cover + .npd-mobile-page-icon.npd-icon-is-image,
+.npd-page-cover + .npd-mobile-page-icon-with-cover.npd-icon-is-image,
+.npd-page-cover + .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover.npd-icon-is-image {
+  background: var(--background-primary) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.npd-page-cover + .npd-mobile-page-icon.npd-icon-is-image img,
+.npd-page-cover + .npd-mobile-page-icon-with-cover.npd-icon-is-image img,
+.npd-page-cover + .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover.npd-icon-is-image img {
+  border-radius: 18px !important;
+}
+
+.npd-page-cover + .npd-mobile-page-icon + .inline-title,
+.npd-page-cover + .npd-mobile-page-icon-with-cover + .inline-title,
+.npd-page-cover + .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover + .inline-title {
+  margin-top: 0 !important;
+}
+
+body.is-mobile .npd-page-cover + .npd-mobile-page-icon,
+html.is-mobile .npd-page-cover + .npd-mobile-page-icon,
+.is-mobile .npd-page-cover + .npd-mobile-page-icon,
+body.is-mobile .npd-page-cover + .npd-mobile-page-icon-with-cover,
+html.is-mobile .npd-page-cover + .npd-mobile-page-icon-with-cover,
+.is-mobile .npd-page-cover + .npd-mobile-page-icon-with-cover,
+body.is-mobile .npd-page-cover + .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover,
+html.is-mobile .npd-page-cover + .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover,
+.is-mobile .npd-page-cover + .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover {
+  width: 82px !important;
+  height: 82px !important;
+  margin-top: -41px !important;
+  margin-bottom: 10px !important;
+  font-size: 72px !important;
+  border-radius: 16px !important;
+}
+
+body.is-mobile .npd-page-cover + .npd-mobile-page-icon.npd-icon-is-image img,
+html.is-mobile .npd-page-cover + .npd-mobile-page-icon.npd-icon-is-image img,
+.is-mobile .npd-page-cover + .npd-mobile-page-icon.npd-icon-is-image img,
+body.is-mobile .npd-page-cover + .npd-mobile-page-icon-with-cover.npd-icon-is-image img,
+html.is-mobile .npd-page-cover + .npd-mobile-page-icon-with-cover.npd-icon-is-image img,
+.is-mobile .npd-page-cover + .npd-mobile-page-icon-with-cover.npd-icon-is-image img {
+  border-radius: 16px !important;
+}
+
+/* v0.1.5: slightly increase image-icon-to-title spacing. */
+.npd-page-cover + .npd-mobile-page-icon.npd-icon-is-image,
+.npd-page-cover + .npd-mobile-page-icon-with-cover.npd-icon-is-image,
+.npd-page-cover + .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover.npd-icon-is-image {
+  margin-bottom: 18px !important;
+}
+
+body.is-mobile .npd-page-cover + .npd-mobile-page-icon.npd-icon-is-image,
+html.is-mobile .npd-page-cover + .npd-mobile-page-icon.npd-icon-is-image,
+.is-mobile .npd-page-cover + .npd-mobile-page-icon.npd-icon-is-image,
+body.is-mobile .npd-page-cover + .npd-mobile-page-icon-with-cover.npd-icon-is-image,
+html.is-mobile .npd-page-cover + .npd-mobile-page-icon-with-cover.npd-icon-is-image,
+.is-mobile .npd-page-cover + .npd-mobile-page-icon-with-cover.npd-icon-is-image,
+body.is-mobile .npd-page-cover + .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover.npd-icon-is-image,
+html.is-mobile .npd-page-cover + .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover.npd-icon-is-image,
+.is-mobile .npd-page-cover + .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover.npd-icon-is-image {
+  margin-bottom: 16px !important;
+}
+
+
+/* v0.1.6: sortable folder overview headers. */
+.npd-folder-sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.npd-folder-sort-button:hover,
+.npd-folder-sort-button.is-active {
+  color: var(--text-normal);
+}
+
+/* v0.1.7: configurable page icon spacing and centered list icons. */
+.npd-page-cover + .inline-title {
+  margin-top: var(--npd-no-icon-title-top-margin, 44px) !important;
+}
+
+.npd-page-cover + .npd-mobile-page-icon,
+.npd-page-cover + .npd-mobile-page-icon-with-cover,
+.npd-page-cover + .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover {
+  width: var(--npd-page-icon-size, 96px) !important;
+  height: var(--npd-page-icon-size, 96px) !important;
+  margin-top: calc(var(--npd-page-icon-size, 96px) * -0.5) !important;
+  margin-bottom: var(--npd-page-icon-title-gap, 22px) !important;
+  font-size: calc(var(--npd-page-icon-size, 96px) * 0.86) !important;
+  line-height: 1 !important;
+}
+
+.npd-page-cover + .npd-mobile-page-icon.npd-icon-is-image,
+.npd-page-cover + .npd-mobile-page-icon-with-cover.npd-icon-is-image,
+.npd-page-cover + .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover.npd-icon-is-image {
+  margin-bottom: var(--npd-page-icon-title-gap, 22px) !important;
+}
+
+.npd-page-cover + .npd-mobile-page-icon + .inline-title,
+.npd-page-cover + .npd-mobile-page-icon-with-cover + .inline-title,
+.npd-page-cover + .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover + .inline-title {
+  margin-top: 0 !important;
+}
+
+body.is-mobile .npd-page-cover + .npd-mobile-page-icon,
+html.is-mobile .npd-page-cover + .npd-mobile-page-icon,
+.is-mobile .npd-page-cover + .npd-mobile-page-icon,
+body.is-mobile .npd-page-cover + .npd-mobile-page-icon-with-cover,
+html.is-mobile .npd-page-cover + .npd-mobile-page-icon-with-cover,
+.is-mobile .npd-page-cover + .npd-mobile-page-icon-with-cover,
+body.is-mobile .npd-page-cover + .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover,
+html.is-mobile .npd-page-cover + .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover,
+.is-mobile .npd-page-cover + .npd-mobile-platform-icon.npd-mobile-page-icon-with-cover {
+  width: calc(var(--npd-page-icon-size, 96px) * 0.9) !important;
+  height: calc(var(--npd-page-icon-size, 96px) * 0.9) !important;
+  margin-top: calc(var(--npd-page-icon-size, 96px) * -0.45) !important;
+  margin-bottom: var(--npd-page-icon-title-gap, 22px) !important;
+  font-size: calc(var(--npd-page-icon-size, 96px) * 0.76) !important;
+}
+
+.npd-explorer-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 20px !important;
+  min-width: 20px !important;
+  height: 20px !important;
+  margin-right: 6px !important;
+  font-size: 17px !important;
+  line-height: 20px !important;
+  vertical-align: middle !important;
+  flex: 0 0 20px !important;
+}
+
+.npd-folder-row-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 22px !important;
+  min-width: 22px !important;
+  height: 22px !important;
+  font-size: 18px !important;
+  line-height: 22px !important;
+  vertical-align: middle !important;
+  flex: 0 0 22px !important;
+}
+
+.npd-explorer-icon.npd-icon-is-obsidian svg {
+  width: 17px !important;
+  height: 17px !important;
+  display: block !important;
+}
+
+.npd-folder-row-icon.npd-icon-is-obsidian svg {
+  width: 18px !important;
+  height: 18px !important;
+  display: block !important;
+}
+
+.npd-explorer-icon.npd-icon-is-image {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 4px !important;
+}
+
+.npd-folder-row-icon.npd-icon-is-image {
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 4px !important;
+}
+
+.npd-folder-name-cell {
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+
+/* v0.1.8: compact and vertically centered list icons without changing row height. */
+.nav-file-title .npd-explorer-icon,
+.nav-folder-title .npd-explorer-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 16px !important;
+  min-width: 16px !important;
+  height: 16px !important;
+  max-height: 16px !important;
+  margin-right: 5px !important;
+  font-size: 14px !important;
+  line-height: 16px !important;
+  vertical-align: -2px !important;
+  flex: 0 0 16px !important;
+  overflow: hidden !important;
+}
+
+.nav-file-title .npd-explorer-icon.npd-icon-is-image,
+.nav-folder-title .npd-explorer-icon.npd-icon-is-image {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  border-radius: 3px !important;
+}
+
+.nav-file-title .npd-explorer-icon.npd-icon-is-obsidian svg,
+.nav-folder-title .npd-explorer-icon.npd-icon-is-obsidian svg {
+  width: 14px !important;
+  height: 14px !important;
+  display: block !important;
+}
+
+.nav-file-title .npd-explorer-icon img,
+.nav-folder-title .npd-explorer-icon img {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  object-fit: cover !important;
+}
+
+.nav-file-title,
+.nav-folder-title {
+  align-items: center !important;
+}
+
+.npd-folder-name-cell {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  min-width: 0 !important;
+}
+
+.npd-folder-row-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  max-height: 18px !important;
+  font-size: 15px !important;
+  line-height: 18px !important;
+  vertical-align: middle !important;
+  flex: 0 0 18px !important;
+  overflow: hidden !important;
+}
+
+.npd-folder-row-icon.npd-icon-is-image {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  border-radius: 3px !important;
+}
+
+.npd-folder-row-icon.npd-icon-is-obsidian svg {
+  width: 15px !important;
+  height: 15px !important;
+  display: block !important;
+}
+
+.npd-folder-row-icon img {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  object-fit: cover !important;
+}
